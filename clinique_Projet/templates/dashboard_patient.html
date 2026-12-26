@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Dashboard Patient{% endblock %}
+{% block content %}
+<header class="page-header">
+  <h2 class="page-title">Espace patient</h2>
+  <p class="page-subtitle">Consultez vos informations et accedez rapidement a votre dossier.</p>
+</header>
+
+{% if patient %}
+<div class="card glass-card shadow">
+  <div class="card-body p-4">
+    <h4>{{ patient.nom_complet() }}</h4>
+    <p class="mb-1"><strong>Âge:</strong> {{ patient.age }} ans</p>
+    <p class="mb-1"><strong>Téléphone:</strong> {{ patient.telephone or '-' }}</p>
+    <a class="btn btn-outline-light mt-3" href="{{ url_for('patient_detail', pid=patient.id) }}">Voir mon dossier</a>
+  </div>
+</div>
+{% else %}
+<div class="alert alert-warning">
+  Aucun dossier patient n'est relié à votre compte pour le moment.
+</div>
+{% endif %}
+{% endblock %}

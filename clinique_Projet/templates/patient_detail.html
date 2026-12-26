@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Dossier Patient{% endblock %}
+{% block content %}
+<header class="page-header d-flex justify-content-between align-items-center">
+  <div>
+    <h2 class="page-title">Dossier de {{ patient.nom_complet() }}</h2>
+    <p class="page-subtitle">Visualisez les informations essentielles et l'historique clinique.</p>
+  </div>
+  <button onclick="window.print()" class="btn btn-outline-primary shadow-sm" title="Imprimer le dossier en PDF">
+    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-printer me-2" viewBox="0 0 16 16">
+      <path d="M2.5 8a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z"/>
+      <path d="M5 1a2 2 0 0 0-2 2v2H2a2 2 0 0 0-2 2v3a2 2 0 0 0 2 2h1v1a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-1h1a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-1V3a2 2 0 0 0-2-2H5zM4 3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2H4V3zm1 5a2 2 0 0 0-2 2v1H2a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v-1a2 2 0 0 0-2-2H5zm7 2v3a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1z"/>
+    </svg>
+    Imprimer PDF
+  </button>
+</header>
+{% set d = patient.get_donnees() %}
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card glass-card shadow">
+      <div class="card-body">
+        <h5 class="card-title">Informations</h5>
+        <p><strong>Âge :</strong> {{ patient.age }} ans</p>
+        <p><strong>Téléphone :</strong> {{ patient.telephone or '–' }}</p>
+        <p><strong>Poids :</strong> {{ d.get('poids', '-') }} kg</p>
+        <p><strong>Taille :</strong> {{ d.get('taille', '-') }} cm</p>
+        <p><strong>IMC :</strong> {{ d.get('imc', '-') }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    {% set rs = patient.score_risque() %}
+    <div class="card glass-card shadow">
+      <div class="card-body">
+        <h5 class="card-title">Score de risque <span class="badge bg-{{ rs.classe }}">{{ rs.niveau }}</span></h5>
+        <p>Valeur : {{ rs.score }}</p>
+        <small>Basé sur âge, IMC, diabète et hypertension.</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="my-4">
+
+{% if current_user.role == 'medecin' %}
+<div class="card glass-card mb-4">
+  <div class="card-body">
+    <h5 class="card-title">Calcul IMC et facteurs de risque</h5>
+    <form method="POST" action="{{ url_for('update_patient_donnees', pid=patient.id) }}">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label for="poids" class="form-label">Poids (kg)</label>
+          <input id="poids" name="poids" type="number" step="0.1" min="1" class="form-control" value="{{ d.get('poids', '') }}" required>
+        </div>
+        <div class="col-md-4">
+          <label for="taille" class="form-label">Taille (cm)</label>
+          <input id="taille" name="taille" type="number" step="0.1" min="1" class="form-control" value="{{ d.get('taille', '') }}" required>
+        </div>
+        <div class="col-md-4 d-flex align-items-end">
+          <button type="submit" class="btn btn-primary w-100">Calculer IMC et enregistrer</button>
+        </div>
+        <div class="col-md-6">
+          <div class="form-check">
+            <input id="diabete" name="diabete" type="checkbox" class="form-check-input" {% if d.get('diabete') %}checked{% endif %}>
+            <label for="diabete" class="form-check-label">Diabete</label>
+          </div>
+        </div>
+        <div class="col-md-6">
+          <div class="form-check">
+            <input id="hypertension" name="hypertension" type="checkbox" class="form-check-input" {% if d.get('hypertension') %}checked{% endif %}>
+            <label for="hypertension" class="form-check-label">Hypertension</label>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
+{% endif %}
+
+<h5>Historique des consultations</h5>
+{% for record in patient.dossiers %}
+  <div class="card glass-card mb-3 shadow-sm">
+    <div class="card-body">
+      <p><strong>Date :</strong> {{ record.date_consultation.strftime('%d/%m/%Y %H:%M') }}</p>
+      <p><strong>Notes :</strong> {{ record.notes|default('Aucune') }}</p>
+      <a href="{{ url_for('new_prescription', record_id=record.id) }}" class="btn btn-sm btn-outline-success">Nouvelle ordonnance</a>
+    </div>
+  </div>
+{% else %}
+  <p class="text-muted">Aucune consultation enregistrée.</p>
+{% endfor %}
+{% endblock %}

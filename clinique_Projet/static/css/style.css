@@ -1,0 +1,256 @@
+:root {
+    --bg-start: #f8fbff;
+    --bg-end: #eef4ff;
+    --surface: #ffffff;
+    --surface-border: #dbe7ff;
+    --text-main: #1f2a44;
+    --text-muted: #5f6f8f;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Inter", sans-serif;
+    color: var(--text-main);
+    background: radial-gradient(circle at top right, #ffffff 0%, var(--bg-start) 45%, var(--bg-end) 100%);
+    min-height: 100vh;
+}
+
+.app-shell {
+    min-height: calc(100vh - 72px);
+}
+
+.navbar {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.navbar-brand {
+    letter-spacing: 0.2px;
+}
+
+.main-container {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+}
+
+.page-header {
+    margin-bottom: 1.25rem;
+}
+
+.page-title {
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+}
+
+.page-subtitle {
+    color: var(--text-muted);
+    margin-bottom: 0;
+}
+
+.glass-card {
+    backdrop-filter: blur(8px);
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: 0.85rem;
+    box-shadow: 0 10px 24px rgba(26, 57, 110, 0.12);
+}
+
+.card {
+    backdrop-filter: blur(8px);
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: 0.85rem;
+    color: var(--text-main);
+}
+
+.table-wrap {
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    border-radius: 0.85rem;
+    overflow: hidden;
+}
+
+.table {
+    margin-bottom: 0;
+}
+
+.table > :not(caption) > * > * {
+    vertical-align: middle;
+}
+
+.table-dark {
+    --bs-table-bg: #ffffff;
+    --bs-table-color: #1f2a44;
+    --bs-table-striped-bg: #f4f8ff;
+    --bs-table-hover-bg: #eaf2ff;
+    --bs-table-border-color: #d7e3fb;
+}
+
+.table-dark thead th {
+    color: #1f2a44 !important;
+    font-weight: 700;
+}
+
+.table-dark tbody td {
+    color: #1f2a44 !important;
+}
+
+.table-dark.table-striped > tbody > tr:nth-of-type(odd) > * {
+    color: #1f2a44 !important;
+}
+
+.table-dark.table-hover > tbody > tr:hover > * {
+    color: #0f172a !important;
+}
+
+.badge {
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+.btn {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    font-weight: 600;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 16px rgba(26, 57, 110, 0.2);
+}
+
+.btn-outline-light {
+    color: #1d4ed8;
+    border-color: #1d4ed8;
+    background: #ffffff;
+}
+
+.btn-outline-light:hover,
+.btn-outline-light:focus {
+    color: #ffffff;
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+}
+
+.btn-outline-secondary {
+    color: #334155;
+    border-color: #94a3b8;
+    background: #ffffff;
+}
+
+.btn-outline-secondary:hover,
+.btn-outline-secondary:focus {
+    color: #ffffff;
+    background: #64748b;
+    border-color: #64748b;
+}
+
+.btn-outline-success,
+.btn-outline-danger {
+    background: #ffffff;
+}
+
+.form-control,
+.form-select,
+.form-control:focus {
+    background-color: #ffffff;
+    color: var(--text-main);
+    border-color: #ccd9f5;
+}
+
+.form-control::placeholder {
+    color: #8a97b5;
+}
+
+.muted-note {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+}
+
+.app-footer {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+.hero-card {
+    overflow: hidden;
+    border-radius: 1rem;
+}
+
+.hero-badge {
+    display: inline-block;
+    font-size: 0.85rem;
+    color: #1d4ed8;
+    background: #e8f0ff;
+    border: 1px solid #c9ddff;
+    border-radius: 999px;
+    padding: 0.35rem 0.75rem;
+    font-weight: 600;
+}
+
+.hero-title {
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+.hero-text {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    margin-bottom: 0;
+}
+
+.hero-aside {
+    background: linear-gradient(160deg, #f4f8ff 0%, #e9f1ff 100%);
+    border-left: 1px solid #dbe7ff;
+}
+
+.hero-list {
+    margin: 0;
+    padding-left: 1.1rem;
+}
+
+.hero-list li {
+    margin-bottom: 0.6rem;
+    color: #334155;
+}
+
+/* Print Styles for PDF Generation */
+@media print {
+    /* Hide navigation, footer, and buttons */
+    .navbar, .app-footer, .btn, form {
+        display: none !important;
+    }
+    
+    /* Reset background and colors for printing */
+    body {
+        background: #fff !important;
+        color: #000 !important;
+    }
+
+    .main-container {
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .glass-card {
+        border: 1px solid #ccc !important;
+        box-shadow: none !important;
+        background: #fff !important;
+        break-inside: avoid;
+    }
+
+    /* Make sure everything prints well */
+    * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}

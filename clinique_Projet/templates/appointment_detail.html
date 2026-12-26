@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Detail Rendez-vous{% endblock %}
+{% block content %}
+<header class="page-header">
+  <h2 class="page-title">Detail du rendez-vous</h2>
+  <p class="page-subtitle">Informations completes de la consultation planifiee.</p>
+</header>
+
+<div class="card glass-card">
+  <div class="card-body p-4">
+    <div class="row g-3">
+      <div class="col-md-6">
+        <p class="mb-1"><strong>Patient:</strong> {{ appointment.patient.nom_complet() }}</p>
+        <p class="mb-1"><strong>Telephone:</strong> {{ appointment.patient.telephone or '-' }}</p>
+      </div>
+      <div class="col-md-6">
+        <p class="mb-1"><strong>Medecin:</strong> {{ appointment.medecin.username }}</p>
+        <p class="mb-1"><strong>Date:</strong> {{ appointment.date_heure.strftime('%d/%m/%Y %H:%M') }}</p>
+      </div>
+      <div class="col-md-6">
+        <p class="mb-1">
+          <strong>Statut:</strong>
+          <span class="badge bg-{{ appointment.badge_statut() }}">{{ appointment.statut }}</span>
+        </p>
+      </div>
+      <div class="col-md-12">
+        <p class="mb-1"><strong>Motif:</strong></p>
+        <p class="mb-0">{{ appointment.motif or 'Aucun motif renseigne.' }}</p>
+      </div>
+    </div>
+    <div class="mt-4">
+      <a href="{{ url_for('dashboard') }}" class="btn btn-outline-light">Retour au dashboard</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Accueil{% endblock %}
+{% block content %}
+<section class="hero-card glass-card mb-4">
+  <div class="row g-0">
+    <div class="col-lg-7">
+      <div class="p-4 p-md-5">
+        <span class="hero-badge">Clinique connectee</span>
+        <h1 class="hero-title mt-3">Bienvenue sur votre plateforme de gestion clinique</h1>
+        <p class="hero-text">
+          Organisez les rendez-vous, centralisez les dossiers medicaux et facilitez la coordination
+          entre medecins, secretaires, patients et administration.
+        </p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a class="btn btn-primary btn-lg" href="{{ url_for('login') }}">Acceder a la plateforme</a>
+          <a class="btn btn-outline-secondary btn-lg" href="{{ url_for('login') }}">Demarrer maintenant</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="hero-aside h-100 p-4 p-md-5">
+        <h5 class="mb-3">Pourquoi cette plateforme ?</h5>
+        <ul class="hero-list">
+          <li>Gestion rapide des rendez-vous</li>
+          <li>Dossiers patients securises</li>
+          <li>Aide a la decision avec score de risque</li>
+          <li>Suivi des acces et des actions</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card glass-card h-100">
+      <div class="card-body">
+        <h5 class="mb-2">Medecin</h5>
+        <p class="mb-0 muted-note">Consulte les dossiers, calcule l'IMC, suit les risques et emet des ordonnances.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card glass-card h-100">
+      <div class="card-body">
+        <h5 class="mb-2">Secretaire</h5>
+        <p class="mb-0 muted-note">Planifie les rendez-vous, recherche les patients et suit les details de consultation.</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card glass-card h-100">
+      <div class="card-body">
+        <h5 class="mb-2">Administrateur</h5>
+        <p class="mb-0 muted-note">Gere les comptes utilisateurs, les roles et la tracabilite des actions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="card glass-card">
+  <div class="card-body p-4">
+    <div class="row align-items-center">
+      <div class="col-lg-8">
+        <h4 class="mb-2">Pret a digitaliser votre clinique ?</h4>
+        <p class="mb-0 muted-note">Connectez-vous pour acceder a votre espace metier et commencer la gestion en temps reel.</p>
+      </div>
+      <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+        <a class="btn btn-primary" href="{{ url_for('login') }}">Connexion securisee</a>
+      </div>
+    </div>
+  </div>
+ </section>
+{% endblock %}

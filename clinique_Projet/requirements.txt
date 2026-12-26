@@ -1,0 +1,8 @@
+flask
+flask-sqlalchemy
+flask-login
+flask-bcrypt
+flask-wtf
+pymysql
+cryptography
+python-dotenv

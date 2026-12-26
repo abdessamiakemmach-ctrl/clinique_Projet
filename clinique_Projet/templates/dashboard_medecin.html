@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Dashboard Médecin{% endblock %}
+{% block content %}
+<header class="page-header">
+  <h2 class="page-title">Tableau de bord medecin</h2>
+  <p class="page-subtitle">Consultez rapidement les patients, leur niveau de risque et l'aide a la decision.</p>
+</header>
+
+<div class="card glass-card mb-3">
+  <div class="card-body py-3">
+    <strong>Option AI active:</strong>
+    score de risque simple (regles: age, IMC, diabete, hypertension) +
+    aide a la decision basique.
+  </div>
+</div>
+
+<div class="table-wrap">
+  <table class="table table-hover table-dark table-striped">
+    <thead class="table-primary">
+      <tr>
+        <th>Nom</th><th>Age</th><th>Score risque</th><th>Aide decision (AI)</th><th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for patient in patients %}
+      {% set rs = patient.score_risque() %}
+      {% set ai = patient.aide_decision() %}
+      <tr>
+        <td>{{ patient.nom_complet() }}</td>
+        <td>{{ patient.age }} ans</td>
+        <td><span class="badge bg-{{ rs.classe }}">{{ rs.niveau }} ({{ rs.score }})</span></td>
+        <td>
+          <span class="badge bg-{{ ai.classe }}">{{ ai.priorite }}</span>
+          <small class="d-block text-muted mt-1">{{ ai.message }}</small>
+        </td>
+        <td><a href="{{ url_for('patient_detail', pid=patient.id) }}" class="btn btn-sm btn-outline-light">Voir dossier</a></td>
+      </tr>
+      {% else %}
+      <tr><td colspan="5" class="text-center text-muted">Aucun patient disponible.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
